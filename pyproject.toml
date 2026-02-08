@@ -1,0 +1,40 @@
+[project]
+name = "cdp-learning-platform"
+version = "1.0.0"
+description = "Interactive learning platform for Coinbase Developer Platform (CDP)"
+requires-python = ">=3.10"
+dependencies = [
+    "cdp-sdk>=1.39.1",
+    "coinbase-agentkit",
+    "coinbase-agentkit-langchain",
+    "langchain-openai",
+    "langgraph",
+    "python-dotenv",
+    "httpx",
+    "web3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio",
+    "pytest-timeout",
+    "pytest-ordering",
+    "ruff",
+    "mypy",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "slow: marks tests that make real API calls (deselect with '-m \"not slow\"')",
+    "requires_api_key: marks tests that require CDP API keys",
+]
+
+[tool.pytest-timeout]
+timeout = 60
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100

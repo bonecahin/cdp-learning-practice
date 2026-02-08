@@ -1,0 +1,25 @@
+{
+  "python.defaultInterpreterPath": ".venv/bin/python",
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": ["tests/python/", "-v"],
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "files.exclude": {
+    "solutions/": true,
+    "**/__pycache__": true,
+    "**/node_modules": true,
+    "dist/": true
+  },
+  "search.exclude": {
+    "node_modules/": true,
+    "dist/": true,
+    ".venv/": true
+  }
+}

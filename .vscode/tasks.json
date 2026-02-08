@@ -1,0 +1,43 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Python Exercise",
+      "type": "shell",
+      "command": "${command:python.interpreterPath}",
+      "args": ["${file}"],
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Run TypeScript Exercise",
+      "type": "shell",
+      "command": "npx",
+      "args": ["tsx", "${file}"],
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "Test Python (All)",
+      "type": "shell",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-m", "pytest", "tests/python/", "-v", "--tb=short"],
+      "group": "test"
+    },
+    {
+      "label": "Test TypeScript (All)",
+      "type": "shell",
+      "command": "npx",
+      "args": ["vitest", "run", "--reporter=verbose"],
+      "group": "test"
+    },
+    {
+      "label": "Verify Setup",
+      "type": "shell",
+      "command": "${command:python.interpreterPath}",
+      "args": ["setup/verify.py"],
+      "group": "none",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    }
+  ]
+}

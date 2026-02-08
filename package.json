@@ -1,0 +1,35 @@
+{
+  "name": "cdp-learning-platform",
+  "version": "1.0.0",
+  "description": "Interactive learning platform for Coinbase Developer Platform (CDP)",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify-setup": "python setup/verify.py",
+    "verify-setup:ts": "tsx setup/verify.ts",
+    "lint": "eslint 'exercises/typescript/**/*.ts' 'lib/typescript/**/*.ts'"
+  },
+  "dependencies": {
+    "@coinbase/agentkit": "^0.2.0",
+    "@coinbase/agentkit-langchain": "^0.2.0",
+    "@coinbase/cdp-sdk": "^1.40.1",
+    "@langchain/langgraph": "^0.2.74",
+    "@langchain/openai": "^0.5.0",
+    "dotenv": "^16.4.0",
+    "viem": "^2.0.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
